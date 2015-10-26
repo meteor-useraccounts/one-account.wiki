@@ -1,6 +1,18 @@
 # End-User Stories
 
+Scenarios of users logging into the application with multiple account service providers.
+
+## Logging In
+
+## Already Logged In
+
 # Developer Stories
+
+Scenarios of developers use of the package's API.
+
+## Logging In
+
+## Already Logged In
 
 ---
 # Old
