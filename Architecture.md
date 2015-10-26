@@ -4,6 +4,14 @@ Scenarios of users logging into the application with multiple account service pr
 
 ## Logging In
 
+A user is logging in with a non-oauth account which doesn't exist. Login should fail.
+
+A user is logging in with an oauth account which doesn't exist. Login should fail.
+
+A user is logging in with any type of account which doesn't exists. Login should fail.
+If login attempt was non-oauth, user should be redirected to signup page.
+If login attempt was oauth, a new account should be created with oauth provider.
+
 ## Already Logged In
 
 # Developer Stories
