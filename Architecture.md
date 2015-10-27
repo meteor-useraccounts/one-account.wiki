@@ -82,3 +82,32 @@ This is equivalent to Sign Up with Service X, but is only available when the use
 ### Remove Service X
 
 The user becomes unable to login to his current account using service X.
+
+# Developer Stories
+
+## App Developers
+
+### Backward Compatibility
+
+Existing apps continue to work the same as before.
+
+### Hooks to Enforce Policy
+
+The `onCreateUser` handler is called if and only if a new account is created.
+
+The `onValidateNewUser` handlers are called if and only if a new account is created.
+
+The `onValidateLoginAttempt` handlers are called when a user performs an action which could result in them being logged in to a new or different account. Should they also be called when logging in to the account they are already logged in to. To ensure backward compatibility, I think the answer is "yes". Should they also be called when adding a service to an existing account? I'm leaning toward "no" to be consistent with the current behavior when calling other methods that modify the credentials required to access the current account (e.g. `changePassword`). Instead, I'm thinking we should provide a new `onValidateUpdateCredentials` hook (see below).
+
+The (new) `onValidateUpdateCredentials` handlers are called if and only if a service is to be added to the current user's account, or the credentials associated with an existing service are to be changed (e.g. `changePassword`).
+
+The `onLogin` handlers are called if and only if the `onValidateLoginAttempt` handlers are called and the login is successful.
+
+The `onLoginFailure` handlers are called if and only if the `onValidateLoginAttempt` handlers are called and the login fails.
+
+## Login Service Provider Developers
+
+## UI Package Developers
+
+## MDG Developers
+
