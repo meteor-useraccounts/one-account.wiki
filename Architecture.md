@@ -38,16 +38,13 @@ Remove Service X - The user becomes unable to login to his current account using
 
 
 
+## @zimme's take on Logging In with @brettle's comments
 
-## Logging In
+A user is logging in with any type of account which doesn't exists. Login should fail. [_Agreed. --@brettle_]
 
-A user is logging in with a non-oauth account which doesn't exist. Login should fail.
+If login attempt was non-oauth, user should be redirected to signup page. [_I have no problem with some apps doing this but I think it is app dependent. The user might have an account but have forgotten which service they use to login to the app. In that case it would be better to present the with other Sign In with X options.  --@brettle_]
 
-A user is logging in with an oauth account which doesn't exist. Login should fail.
-
-A user is logging in with any type of account which doesn't exists. Login should fail.
-If login attempt was non-oauth, user should be redirected to signup page.
-If login attempt was oauth, a new account should be created with oauth provider.
+If login attempt was oauth, a new account should be created with oauth provider. [_I disagree. If the user just forgot which service they use to login to the app, this will result in them having multiple accounts. This is why I distinguish between Sign In with X and Sign Up with X above. --@brettle_]
 
 ## Already Logged In
 
