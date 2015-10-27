@@ -1,6 +1,43 @@
 # End-User Stories
 
-Scenarios of users logging into the application with multiple account service providers.
+Scenarios of users logging into the application with multiple login service providers.
+
+End-User states:
+
+Logged Out - the user is not logged in to any account. In this state the app provides some subset of the following options: Sign In with Service X, Sign Up with Service X, Sign In/Up with Service X, Sign In as Guest. This state does not exist in apps that automatically log users in to guest accounts.
+
+Guest - the user is logged in to an account that was created for him but he has not yet established a way to sign in to that account from another browser profile (i.e. he has not yet "signed up"). As a result, the app provides some subset of the following options: Sign In with Service X, Sign Up with Service X, Sign In/Up with Service X, Delete Account, Merge Account Associated with Service X. 
+
+Guest without Data - a substate of Guest where the user has not associated any data with the account.
+
+Guest with Data - a substate of Guest where the user has associated some data with the account.
+
+Signed Up - the user is logged in to an account that he is able to sign in to from another browser profile. As a result, and app provides some subset of the following options: Add Service X, Remove Service X, Sign Out, Delete Account, Switch User with Service X, Merge Account Associated with Service X. If there are multiple login services, the app probably won't provide Switch User with Service X, opting instead to have the user first choose Sign Out, and then Sign In/Up with Service X. If there is only one login service, the app won't provide Add Service X and Remove Service X but is more likely to provide a Switch User option. Also, the app will not provide the Add Service X option for services that are already associated with the account, nor will it provide the Delete Service X option for services that are not associated with the account. It will also not provide any Delete Service X option if there is only one service associated with the account.
+
+End user stories:
+
+Sign In with Service X - If the user is currently a Guest with Data, he is asked to confirm that he wants to delete his guest account before continuing. If he does not confirm, his state remains unchanged. If he does confirm or he is not a Guest with Data, the app gathers credentials for service X either automatically (e.g. with an OAuth service), or directly from the user. If the credentials don't match an existing account, the user's state remains unchanged and the user sees an "sign in failed" error message. If the credentials do match an existing account, the user is logged in to the matching account, and if the user was a Guest, his guest account is deleted.
+
+Sign Up with Service X - The app gathers credentials to support future sign in using service X along with any other information the app requires on sign up. If the credentials match an existing account, the user's state remains unchanged and the app displays a "user already has an account" error message and gives the Merge Account Associated with Service X option if that story is supported. If the credentials do not match an existing account, the user's state is changed to Signed Up (if it wasn't already), and the user is able now able to sign in to the same account using Service X.
+
+Sign In/Up with Service X - An app should only provide this option when the user can only use one login service. When this option is selected, the app gathers credentials for service X either automatically (e.g. with an OAuth service), or directly from the user. If the credentials do not match an existing account, the app gathers any additional information needed to sign up, the user's state is changed to Signed Up (if it wasn't already), and the user is able now able to sign in to the same account using Service X. If the credentials do match an existing account, and the user is not a Guest with Data, the user is logged in to the matching account. If the credentials do match an existing account, and the user is a Guest with Data, the app provides some subset of the following options: Delete Guest Account And Then Sign In with Service X, Merge Account Associated with Service X, Cancel.
+
+Sign In as Guest - a new account is created and the user is logged into it. The user can only access it from his current browser profile. The user's state becomes Guest without Data.
+
+Delete Account - the user is logged out and his account is deleted. His new state becomes Logged Out.
+
+Sign Out - the user is logged out of his account (but his account remains). His new state becomes Logged Out.
+
+Switch User with Service X - This is equivalent to Sign In with Service X, but is only available when the user is in the Signed Up state.
+
+Merge Account Associated with Service X - The app gathers credentials for service X either automatically (e.g. with an OAuth service), or directly from the user. If the credentials don't match an existing account, the user's state remains unchanged and the user sees an "no such account" error message. If the credentials do match an existing account, the user's current account and the existing account are merged in an app-specific manner (potentially with user input), the user is logged in to the merged account, and as a result his state is Signed Up.
+
+Add Service X - This is equivalent to Sign Up with Service X, but is only available when the user is in the Signed Up state.
+
+Remove Service X - The user becomes unable to login to his current account using service X.
+
+
+
 
 ## Logging In
 
