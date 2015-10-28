@@ -109,6 +109,12 @@ The `onLogin` handlers are called if and only if the `onValidateLoginAttempt` ha
 
 The `onLoginFailure` handlers are called if and only if the `onValidateLoginAttempt` handlers are called and the login fails.
 
+The callbacks registered with the (new) server-side method `addSignedUpInterceptor(callback)` (or something similar) are called to determine whether a user has signed up. For details on the envisioned functionality, see [the brettle:accounts-login-state README](https://github.com/brettle/meteor-accounts-login-state/blob/master/README.md).
+
+The callbacks registered with the (new) server-side method `addHasDataInterceptor(callback)` (or something similar) are called to determine whether a guest user has any associated data. If no callbacks are registered or any registered callback returns true, then the user's state is Guest with Data. Otherwise, the user's state is Guest without Data.
+
+If and only if a callback is set with the (new) server-side method `setMergeUsersHandler(callback)` (or something similar), then the Merge Account Associated with Service X action is available and the callback will be called with the two accounts to be merged when the user performs that action. It must return the id of whichever of those two accounts the user should be logged in to.
+
 ## User Interface
 
 We are UI framework agnostic and do not dictate how the actions are made available to the user. For example, an app can put them in a dropdown, in the body of a page, or split across multiple pages. UI code calls into a client-side API that we provide to perform the actions.
