@@ -23,3 +23,14 @@ This should try to add the `Service` to the provided user(selector), defaults to
 It should throw an exception if
 * another account is already connected with this service account
 * this account is already connected with a different service account (same service)
+
+
+## Meteor.mergeNextUserCreatedWith(service, callback)
+
+This 
+function () {
+    Accounts.createUser(email, password);
+})
+```
+
+Add `service` to a list of mergeable services associated with the current user's account and then call callback. The callback should use the service's API to create a new user. The service should create a new user document and pass it to `Accounts.insertUserDoc` on the server. `insertUserDoc`  merge the user doc into the current user's account if permitted by the list of mergeable services. Otherwise, it will create a new account. This allows adding services using any login service provider that uses `Accounts.insertUserDoc` to create new users, which any well-behaved login service provider should already do.
