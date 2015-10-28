@@ -39,9 +39,9 @@ The user is logged in to an account that he is able to sign in to from another b
 * Switch User with Service X
 * Merge Account Associated with Service X. 
 
-If there are multiple login services, the app probably won't provide Switch User with Service X, opting instead to have the user first choose Sign Out, and then Sign In/Up with Service X. If there is only one login service, the app won't provide Add Service X and Remove Service X but is more likely to provide a Switch User option. Also, the app will not provide the Add Service X option for services that are already associated with the account, nor will it provide the Delete Service X option for services that are not associated with the account. It will also not provide any Delete Service X option if there is only one service associated with the account.
+If there are multiple login services, the app probably won't provide Switch User with Service X, opting instead to have the user first choose Sign Out, and then Sign In/Up with Service X. If there is only one login service, the app won't provide Add Service X and Remove Service X but is more likely to offer a Switch User action. Also, the app will not offer the Add Service X action for services that are already associated with the account, nor will it offer the Delete Service X action for services that are not associated with the account. It will also not offer any Delete Service X actions if there is only one service associated with the account.
 
-## End-user Stories
+## End-user Actions
 
 ### Sign In with Service X
 
@@ -49,11 +49,11 @@ If the user is currently a Guest with Data, he is asked to confirm that he wants
 
 ### Sign Up with Service X
 
-The app gathers credentials to support future sign in using service X along with any other information the app requires on sign up. If the credentials match an existing account, the user's state remains unchanged and the app displays a "user already has an account" error message and gives the Merge Account Associated with Service X option if that story is supported. If the credentials do not match an existing account, the user's state is changed to Signed Up (if it wasn't already), and the user is able now able to sign in to the same account using Service X.
+The app gathers credentials to support future sign in using service X along with any other information the app requires on sign up. If the credentials match an existing account, the user's state remains unchanged and the app displays a "user already has an account" error message and offers the Merge Account Associated with Service X action. If the credentials do not match an existing account, the user's state is changed to Signed Up (if it wasn't already), and the user is able now able to sign in to the same account using Service X.
 
 ### Sign In/Up with Service X
 
-An app should only provide this option when the user can only use one login service. When this option is selected, the app gathers credentials for service X either automatically (e.g. with an OAuth service), or directly from the user. If the credentials do not match an existing account, the app gathers any additional information needed to sign up, the user's state is changed to Signed Up (if it wasn't already), and the user is able now able to sign in to the same account using Service X. If the credentials do match an existing account, and the user is not a Guest with Data, the user is logged in to the matching account. If the credentials do match an existing account, and the user is a Guest with Data, the app provides some subset of the following actions: Delete Guest Account And Then Sign In with Service X, Merge Account Associated with Service X, Cancel.
+An app should only offer this action when the user can only use one login service. When this action is performed, the app gathers credentials for service X either automatically (e.g. with an OAuth service), or directly from the user. If the credentials do not match an existing account, the app gathers any additional information needed to sign up, the user's state is changed to Signed Up (if it wasn't already), and the user is able now able to sign in to the same account using Service X. If the credentials do match an existing account, and the user is not a Guest with Data, the user is logged in to the matching account. If the credentials do match an existing account, and the user is a Guest with Data, the app provides some subset of the following actions: Delete Guest Account And Then Sign In with Service X, Merge Account Associated with Service X, Cancel.
 
 ### Sign In as Guest
 
