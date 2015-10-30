@@ -69,6 +69,17 @@ Makes the user with specified id into an alias user for the current user. That m
 
 Fails if the user with the specified id is not an alias user for the currently logged in user or if there is no current user. Otherwise, makes the specified user no longer an alias user.
 
+### `Accounts.validateUpdateCredentials(func)` 
+
+`func` is called if and only if a service is to be added to the current user's account (e.g. via `Accounts.addAlias()`, or the credentials associated with an existing service are to be changed (e.g. `changePassword`). [Not sure if this is needed --@brettle]
+
+### `Accounts.addSignedUpInterceptor(func)`
+
+`func` is called to determine whether a user has signed up. For details on the envisioned functionality, see [the brettle:accounts-login-state README](https://github.com/brettle/meteor-accounts-login-state/blob/master/README.md).
+
+### `Accounts.addHasDataInterceptor(func)` 
+
+`func` is called to determine whether a guest user has any associated data. If no callbacks are registered or any registered callback returns true, then the user's state is Guest with Data. Otherwise, the user's state is Guest without Data.
 
 # Implementation Ideas
 
