@@ -81,6 +81,17 @@ Fails if the user with the specified id is not an alias user for the currently l
 
 `func` is called to determine whether a guest user has any associated data. If no callbacks are registered or any registered callback returns true, then the user's state is Guest with Data. Otherwise, the user's state is Guest without Data.
 
+### `Meteor.setUserid(id, [overrideLogin])`
+
+This function throws an error if called while executing a login method, unless `overrideLogin` is `true`. Changing the current user from within a login method can create subtle security vulnerabilities. For example:
+
+```
+this.setUserId(idOfUserA);
+Accounts.addAlias(idOfUserB);
+```
+
+This would let user B login to user A's account, even though current user has not given permission for this to occur. This is most often seen in attempts to merge users based on solely on email address. But when user A created his account, he specified what service he wanted to use for authentication. Allowing access by an attacker who manages to authenticate with a different service that provides the same email address is a betrayal of the user's trust.
+
 # Implementation Ideas
 
 ## Method Options
