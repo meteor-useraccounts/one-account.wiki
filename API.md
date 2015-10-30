@@ -8,7 +8,6 @@ Here is an example:
 
 ```
 options = {
-  service: 'password',
   treatAs: 'createUser', // Used when calling legacy providers, see Accounts.setMethodOptions()
   username: 'elpresidente',
   email: 'george.washington@gmail.com',
@@ -28,22 +27,22 @@ The idea is to document and reserve some property names, and provide `services` 
 
 ## Client-side
 
-### `Accounts.login(options, callback)`
+### `Accounts.login(service, options, callback)`
 
 This function should try to login a user. It should throw an exception if
 * account doesn't exists
 * credentials are invalid
 
-### `Accounts.createUser(options, callback)`
+### `Accounts.createUser(service, options, callback)`
 
 This should try to create a user.
 If used when already logged in, should not login to the newly created user.
 It should throw an exception if
 * account already exist
 
-### `Accounts.addService(options, callback)`
+### `Accounts.addService(service, options, callback)`
 
-This should try to add the `Service` to the provided user(selector), defaults to current user.
+This should try to add the `service` to the provided user(selector), defaults to current user.
 It should throw an exception if
 * another account is already connected with this service account
 * this account is already connected with a different service account (same service)
