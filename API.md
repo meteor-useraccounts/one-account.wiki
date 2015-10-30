@@ -29,24 +29,20 @@ The idea is to document and reserve some property names, and provide `services` 
 
 ### `Accounts.login(service, options, callback)`
 
-This function should try to login a user. It should throw an exception if
+Tries to login a user. Throws an exception if
 * account doesn't exists
 * credentials are invalid
 
 ### `Accounts.createUser(service, options, callback)`
 
-This should try to create a user.
-If used when already logged in, should not login to the newly created user.
-It should throw an exception if
-* account already exist
+Tries to create an account that the user can login to using `service`, if such an account does not already exist. Then tries to login as the new or existing user. Throw an exception if
+* credentials are invalid
 
 ### `Accounts.addService(service, options, callback)`
 
-This should try to add the `service` to the provided user(selector), defaults to current user.
-It should throw an exception if
-* another account is already connected with this service account
-* this account is already connected with a different service account (same service)
-
+Tries to make it possible for the current user to login using 'service' in the future. Throws an exception if
+* the user is not already logged in
+* credentials are invalid
 
 ### `Accounts.setMethodOptions(options)`
 
