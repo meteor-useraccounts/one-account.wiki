@@ -92,6 +92,8 @@ Accounts.addAlias(idOfUserB);
 
 This would let user B login to user A's account, even though current user has not given permission for this to occur. This is most often seen in attempts to merge users based on solely on email address. But when user A created his account, he specified what service he wanted to use for authentication. Allowing access by an attacker who manages to authenticate with a different service that provides the same email address is a betrayal of the user's trust.
 
+Passing `true` for `overrideLogin` indicates that you understand the risks and still want to change to another user.
+
 # Implementation Ideas
 
 ## Method Options
